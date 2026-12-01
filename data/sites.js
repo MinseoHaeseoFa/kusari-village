@@ -1,5 +1,5 @@
 /* ============================================================
-   🏡 쿠사리 빌리지 v8.2 · 기본 입주 명단 (KUSARI VILLAGE · sites · 14곳)
+   🏡 쿠사리 빌리지 v8.3 · 기본 입주 명단 (KUSARI VILLAGE · sites · 14곳)
    ------------------------------------------------------------
    마을은 하나의 연속된 2.5D 지도입니다. 좌표(pos)는 마을 지도
    (2400 × 1900) 위에서 건물이 서는 발밑 지점 [x, y] 입니다.
@@ -22,8 +22,8 @@
    · sign     : 지구 표지판이 서는 지도 좌표 [x, y] (district 쪽에만 씁니다)
    ============================================================ */
 window.KUSARI_TOWN = {
-  version: 8.2,
-  updated: "2026-11-28",
+  version: 8.3,
+  updated: "2026-12-01",
   world: { w: 2400, h: 1900 },
 
   /* ── 지구 ─────────────────────────────────────── */
@@ -180,7 +180,7 @@ window.KUSARI_TOWN = {
       tags: ["슬라이드 수정", "OCR", "PDF·이미지"] },
 
     /* 본부 · 업무 광장 독립 사이트 4곳 */
-    { id: "audit-grayzone-db", name: "감사 그레이존 사례 DB", url: "https://audit-grayzone-db.vercel.app/", repo: "audit-grayzone-db",
+    { id: "audit-grayzone-db", name: "감사 그레이존 사례 DB", url: "https://audit-grayzone-db.vercel.app/", repo: "audit-grayzone-db", newTab: true,
       district: "work", building: "library", tier: 1, parent: null, pos: [170, 1425], w: 240,
       role: "본부. 감사 그레이존 판단 사례 DB",
       desc: "공공·출연연 감사 그레이존 판단 사례 710건을 4단계로 정리한 DB.",
