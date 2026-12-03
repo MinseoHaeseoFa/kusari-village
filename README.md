@@ -1,4 +1,4 @@
-# 🏡 쿠사리 빌리지 v8.7 (Kusari Village) — 한눈에 들어오는 2.5D 마을 · 걸어서 안내하는 투어
+# 🏡 쿠사리 빌리지 v8.8 (Kusari Village) — 한눈에 들어오는 2.5D 마을 · 걸어서 안내하는 투어
 
 쿠사리님이 만든 웹앱 15곳이 **하나의 연속된 2.5D 마을**에 모여 사는 정적 웹앱입니다.
 빌드 도구·CDN·외부 라이브러리 없이 `index.html` 하나로 열립니다.
@@ -100,7 +100,7 @@ kusari-village/
 | 별관 · 여행 지구 | 나의 여행 플래너 | train-station | https://my-travel-planner-kohl.vercel.app/ |
 | 본부 · 창작 골목 | 영상 편집 템플릿 스튜디오 | cafe | https://video-template-studio-six.vercel.app/ |
 | 본부 · 창작 골목 | 인생이라는 필름 | film-lab | https://life-film-photo-guide.vercel.app/ |
-| 본부 · 창작 골목 | 나만의 프롬프트 스튜디오 | atelier | https://my-prompt-studio-mu.vercel.app/ |
+| 본부 · 창작 골목 | PicturePrompt Studio | atelier | https://my-prompt-studio-mu.vercel.app/ |
 | 본부 · 창작 골목 | SlideFix Pro | greenhouse | https://sliderfix-pro.vercel.app/ |
 | 본부 · 창작 골목 | SlidePrompt Studio | archive-hall | https://slide-prompt-studio-mauve.vercel.app/ |
 | 본부 · 업무 광장 | 감사 그레이존 사례 DB | library | https://audit-grayzone-db.vercel.app/ |
@@ -141,6 +141,27 @@ kusari-village/
 
 건물·즐겨찾기 키는 v2 그대로입니다 — v4 로 올려도 이미 입주시킨 건물·즐겨찾기가 그대로 이어집니다.
 (시간대는 v4 키로 새로 시작하며, 저장값이 없으면 `자동`입니다. v1 `kusari-village:v1:*` 데이터도 계속 자동 이어받습니다.)
+
+## v8.8 에서 바뀐 것 (12-03) — 「나만의 프롬프트 스튜디오」 → 「PicturePrompt Studio」
+
+1. **명칭 변경** — 창작 골목 `atelier` 건물의 `나만의 프롬프트 스튜디오`를 **`PicturePrompt Studio`** 로 바꿨습니다.
+   `id`(`my-prompt-studio`)·주소(`https://my-prompt-studio-mu.vercel.app/`)·좌표(`(2060, 900)`)·건물(`atelier`)은 그대로라 즐겨찾기·입주 기록·연결은 끊기지 않습니다.
+2. **한 줄 소개(`role`)** — `본부. 이미지·영상 프롬프트 작업실` → **`본부. 이미지·영상 프롬프트 스튜디오`**.
+3. **설명(`desc`)** — 「스타일을 선택하면 이미지·영상 프롬프트를 한 화면에서 영어·한국어 4종으로 만들어 주는 스튜디오.」로 교체했습니다.
+   명패·hover 말풍선·앱 덱 카드·자동 투어 안내가 모두 `sites.js` 값을 읽으므로 한 곳만 고쳐도 네 곳이 함께 바뀝니다.
+
+### 검수 (v8.8 · 12-03, 라이브 `https://kusari-village.vercel.app/` · Playwright Chromium)
+
+| 항목 | 결과 |
+| --- | --- |
+| 해상도 | 1280×800 · 800×900 · 390×844 (3종) |
+| 가로 넘침 | **0px** (세 해상도 모두) |
+| 콘솔 에러 | **0건** (세 해상도 모두) |
+| 명패 | 세 해상도 모두 `PicturePrompt Studio` 표기 · 이웃 명패와 겹침 **0건** |
+| hover 말풍선 | 세 해상도 모두 `is-on`, `desc` 전문 표시(띄어쓰기 없이 정확히) · 화면 안 |
+| 자동 투어 | 17정류장 그대로 — 정류장 안내 카드에 새 이름·새 설명 반영 |
+| 앱 덱 | 창작 골목 카드에 `PicturePrompt Studio` · 링크 동일 |
+| 800×900 명패 | 기존 규칙(배율 < 0.34 = `tiny` → 명패 숨김) 그대로 — v8.7 과 동일 |
 
 ## v8.7 에서 바뀐 것 (12-03) — 창작 골목에 「SlidePrompt Studio」 입주 (15곳)
 

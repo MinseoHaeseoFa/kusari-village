@@ -1,5 +1,5 @@
 /* ============================================================
-   🏡 쿠사리 빌리지 v8.7 · 기본 입주 명단 (KUSARI VILLAGE · sites · 15곳)
+   🏡 쿠사리 빌리지 v8.8 · 기본 입주 명단 (KUSARI VILLAGE · sites · 15곳)
    ------------------------------------------------------------
    마을은 하나의 연속된 2.5D 지도입니다. 좌표(pos)는 마을 지도
    (2400 × 1900) 위에서 건물이 서는 발밑 지점 [x, y] 입니다.
@@ -22,7 +22,7 @@
    · sign     : 지구 표지판이 서는 지도 좌표 [x, y] (district 쪽에만 씁니다)
    ============================================================ */
 window.KUSARI_TOWN = {
-  version: 8.7,
+  version: 8.8,
   updated: "2026-12-03",
   world: { w: 2400, h: 1900 },
 
@@ -169,10 +169,10 @@ window.KUSARI_TOWN = {
       desc: "촬영 팁 100장과 실제 사진으로 배우는 인생 사진 가이드. 창작 골목의 독립 사이트입니다.",
       tags: ["사진", "촬영 가이드", "100장"] },
 
-    { id: "my-prompt-studio", name: "나만의 프롬프트 스튜디오", url: "https://my-prompt-studio-mu.vercel.app/", repo: "my-prompt-studio",
+    { id: "my-prompt-studio", name: "PicturePrompt Studio", url: "https://my-prompt-studio-mu.vercel.app/", repo: "my-prompt-studio",
       district: "creative", building: "atelier", tier: 1, parent: null, pos: [2060, 900], w: 258,
-      role: "본부. 이미지·영상 프롬프트 작업실",
-      desc: "린니·HSH·유나 세 화풍의 이미지·영상 프롬프트를 한 화면에서 만드는 작업실.",
+      role: "본부. 이미지·영상 프롬프트 스튜디오",
+      desc: "스타일을 선택하면 이미지·영상 프롬프트를 한 화면에서 영어·한국어 4종으로 만들어 주는 스튜디오.",
       tags: ["프롬프트", "이미지·영상", "창작"] },
 
     { id: "slidefix-pro", name: "SlideFix Pro", url: "https://sliderfix-pro.vercel.app/", repo: "sliderfix-pro", newTab: true,
