@@ -1,5 +1,5 @@
 /* ============================================================
-   🏡 쿠사리 빌리지 v8.6 · 기본 입주 명단 (KUSARI VILLAGE · sites · 14곳)
+   🏡 쿠사리 빌리지 v8.7 · 기본 입주 명단 (KUSARI VILLAGE · sites · 15곳)
    ------------------------------------------------------------
    마을은 하나의 연속된 2.5D 지도입니다. 좌표(pos)는 마을 지도
    (2400 × 1900) 위에서 건물이 서는 발밑 지점 [x, y] 입니다.
@@ -22,7 +22,7 @@
    · sign     : 지구 표지판이 서는 지도 좌표 [x, y] (district 쪽에만 씁니다)
    ============================================================ */
 window.KUSARI_TOWN = {
-  version: 8.6,
+  version: 8.7,
   updated: "2026-12-03",
   world: { w: 2400, h: 1900 },
 
@@ -54,15 +54,17 @@ window.KUSARI_TOWN = {
       accent: "#B06A8A",
       accent2: "#E7B4C9",
       tint: "#FBEAF1",
-      /* 4채(인생이라는 필름 · 프롬프트 스튜디오 · SlideFix Pro · 영상 편집 템플릿 스튜디오)가
-         서는 골목. 여행 지구가 서쪽으로 비켜준 만큼 골목 구역을 마을 중앙까지 넓게 펼쳤다.
-         (구역 490×360 → 615×430, 면적 약 51% 확대) */
+      /* 5채(인생이라는 필름 · 프롬프트 스튜디오 · SlideFix Pro · 영상 편집 템플릿 스튜디오 ·
+         SlidePrompt Studio)가 서는 골목. 여행 지구가 서쪽으로 비켜준 만큼 골목 구역을
+         마을 중앙까지 넓게 펼쳤다. (구역 490×360 → 615×430, 면적 약 51% 확대) */
       zone: { cx: 1725, cy: 690, rx: 615, ry: 430 },
       look: { cx: 1650, cy: 700, s: 0.72 },
       /* 골목 남서쪽 입구 — 마을 중앙 길에서 골목으로 들어서는 자리 */
       sign: [1600, 896],
-      /* 다음 건물이 들어올 빈 자리 — 골목 서쪽 입구 안쪽과 북쪽 풀밭 세 곳 */
-      slots: [[1230, 600], [1500, 360], [1790, 335]]
+      /* 다음 건물이 들어올 빈 자리 — 골목 서쪽 입구 안쪽과 북쪽 풀밭 세 곳에서
+         서쪽 입구 자리(1230, 600) 에 SlidePrompt Studio 가 들어와(565 로 살짝 올려 앉힘),
+         북쪽 풀밭 두 곳이 남았다 */
+      slots: [[1500, 360], [1790, 335]]
     },
     {
       id: "work",
@@ -154,7 +156,7 @@ window.KUSARI_TOWN = {
       desc: "출발·귀환 교통부터 숙소와 동선까지, 7개 탭으로 짜는 여행 계획. 나의 여행 지도에서 이어집니다.",
       tags: ["여행 계획", "숙소·동선", "Trail Log"] },
 
-    /* 본부 · 창작 골목 독립 사이트 4곳 */
+    /* 본부 · 창작 골목 독립 사이트 5곳 */
     { id: "video-template-studio", name: "영상 편집 템플릿 스튜디오", url: "https://video-template-studio-six.vercel.app/", repo: "video-template-studio",
       district: "creative", building: "cafe", tier: 1, parent: null, pos: [1483, 690], w: 215,
       role: "본부. 영상 편집 템플릿 DB",
@@ -178,6 +180,12 @@ window.KUSARI_TOWN = {
       role: "본부. 이미지·PDF 깨진 글자 복원",
       desc: "이미지나 PDF 속 깨진 한글·오타를 드래그 한 번으로 지우고 새 글자로 복원하는 에디터.",
       tags: ["슬라이드 수정", "OCR", "PDF·이미지"] },
+
+    { id: "slide-prompt-studio", name: "SlidePrompt Studio", url: "https://slide-prompt-studio-mauve.vercel.app/", repo: "slide-prompt-studio",
+      district: "creative", building: "archive-hall", tier: 1, parent: null, pos: [1230, 565], w: 240,
+      role: "본부. 슬라이드 프롬프트 스튜디오",
+      desc: "슬라이드 테마 317종을 눈으로 고르고 5줄 기획만 채우면, Claude·ChatGPT·Gemini·Gamma에 그대로 붙여넣을 .md 프롬프트를 만들어 주는 스튜디오.",
+      tags: ["슬라이드", "프롬프트", "테마 317종"] },
 
     /* 본부 · 업무 광장 독립 사이트 4곳 */
     { id: "audit-grayzone-db", name: "감사 그레이존 사례 DB", url: "https://audit-grayzone-db.vercel.app/", repo: "audit-grayzone-db", newTab: true,
