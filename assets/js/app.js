@@ -228,6 +228,7 @@
     const tx = vw / 2 - state.cam.cx * s;
     const ty = vh / 2 - state.cam.cy * s;
     world.style.transform = "translate3d(" + tx.toFixed(2) + "px," + ty.toFixed(2) + "px,0) scale(" + s.toFixed(4) + ")";
+    placeTip(); /* 카메라가 움직이는 동안에도 hover 말풍선이 건물을 따라간다 */
     const tag = s < 0.34 ? "tiny" : (s < 0.46 ? "far" : (s < 0.95 ? "mid" : "near"));
     if (tag !== zoomTag) { world.dataset.zoom = tag; zoomTag = tag; }
     updateMiniView();
@@ -706,8 +707,7 @@
     return `
       <button type="button" class="bld" data-id="${esc(site.id)}" data-tier="${tier}" data-hub="${hub}" data-href="${esc(site.url)}"
               style="--x:${p.x};--y:${p.y};--w:${w};z-index:${Math.round(p.y)}"
-              aria-label="${esc(site.name)}. ${esc(role)}. ${esc(openWord(site))}"
-              title="${esc(site.name)} — 누르면 ${opensInNewTab(site) ? "새 탭에서 열림" : "바로 이동"}">
+              aria-label="${esc(site.name)}. ${esc(role)}. ${esc(openWord(site))}">
         <span class="bld__pad" aria-hidden="true"></span>
         <span class="bld__light" aria-hidden="true"></span>
         <img class="bld__img" src="${esc(preset.img)}" alt="${esc(preset.name)} 건물 그림"
@@ -725,6 +725,7 @@
     /* 지도 위 `새 건물 입주` 빈 부지는 그리지 않는다 (상단 `＋ 새 건물 입주` 버튼으로만 입주).
        빈 자리는 data/sites.js 의 district.slots 에 남겨 두어 다음 건물이 차례로 들어온다. */
     bldsEl.innerHTML = allSites().map(bldHtml).join("");
+    hideTip();   /* 건물을 다시 그리면 hover 말풍선은 접는다 */
     renderLinks();
     bindBldEvents();
   }
@@ -767,6 +768,20 @@
   /* ── 마을 이벤트 ──────────────────────────────────────── */
   function bindBldEvents() {
     if (!bldsEl) return;
+    /* 건물에 마우스를 올리면(또는 키보드 포커스) 자동 투어와 같은 긴 설명을 띄운다.
+       `#blds` 는 그대로 두고 내용만 다시 그리므로 한 번만 붙인다. */
+    if (!bldsEl.dataset.tipBound) {
+      bldsEl.dataset.tipBound = "1";
+      bldsEl.addEventListener("mouseover", (e) => { const b = e.target.closest(".bld"); if (b) showTip(b); });
+      bldsEl.addEventListener("mouseout", (e) => {
+        const b = e.target.closest(".bld");
+        if (!b) return;
+        const to = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest(".bld") : null;
+        if (to !== b) hideTip();
+      });
+      bldsEl.addEventListener("focusin", (e) => { const b = e.target.closest(".bld"); if (b) showTip(b); });
+      bldsEl.addEventListener("focusout", () => hideTip());
+    }
     bldsEl.onclick = (e) => {
       /* 드래그로 지도를 옮긴 직후의 손 떼임은 클릭으로 보지 않는다 */
       if (dragMoved > 6) return;
@@ -1174,6 +1189,7 @@
     });
     if (state.view === "deck") {
       stopTour();
+      hideTip();
       if (state.mode === "walk") exitWalk();
       renderDeck();
       if (!opts || opts.scroll !== false) window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
@@ -1983,6 +1999,7 @@
   function startTour() {
     if (state.mode === "walk") exitWalk();
     if (state.view !== "map") setView("map", true);
+    hideTip();
     const stops = tourStops();
     state.tour.on = true;
     state.tour.stops = stops;
@@ -2097,6 +2114,7 @@
   function enterWalk() {
     stopTour();
     if (state.view !== "map") setView("map", true);
+    hideTip();
     state.mode = "walk";
     document.body.dataset.mode = "walk";
     stage.classList.add("is-walk");
@@ -2301,6 +2319,66 @@
   }
 
   /* ── 전체 렌더 ────────────────────────────────────────── */
+  /* hover 안내 말풍선 — 자동 투어가 안내하는 긴 설명(site.desc)을 그대로 띄운다.
+     지도는 카메라 배율로 통째로 확대·축소되므로 말풍선을 지도 안에 두면 글자가
+     배율을 따라 작아지고 HUD 패널에도 가린다. 화면에 고정된 최상위 레이어에 띄운다. */
+  const BUBBLE_SAFE_TOP = 76;   /* 상단 브랜드 블록·요약 칩 띠 */
+  const tipEl = document.createElement("div");
+  tipEl.className = "tip";
+  tipEl.setAttribute("role", "tooltip");
+  tipEl.setAttribute("aria-hidden", "true");
+  tipEl.innerHTML = '<span class="tip__name"></span><span class="tip__desc"></span>';
+  document.body.appendChild(tipEl);
+  const tipNameEl = $(".tip__name", tipEl);
+  const tipDescEl = $(".tip__desc", tipEl);
+  /* 호이스팅 안전 — renderWorld·applyCam 이 초기화보다 먼저 불려도 해가 없다 */
+  var tipBuilding = null, tipW = 0, tipH = 0;
+
+  function showTip(el) {
+    /* 걷기 모드에서는 건물 위 `들어가기 ⏎` 안내를 쓴다 */
+    if (!el || state.mode === "walk" || state.tour.on) return;
+    const site = siteById(el.dataset.id);
+    if (!site) return;
+    /* 같은 건물 안에서 그림↔명패를 오가도 깜박이지 않게 */
+    if (tipBuilding === el) { placeTip(); return; }
+    tipBuilding = el;
+    tipNameEl.textContent = site.name;
+    /* 안내 카드와 같은 긴 설명 — `본부.` `별관.` 접두어만 걷어낸다 */
+    tipDescEl.textContent = stripTierWord(site.desc || roleOf(site));
+    tipEl.classList.remove("is-on", "tip--below");
+    /* 크기는 글자가 바뀔 때만 다시 잰다 — 카메라 이동 중 매 프레임 레이아웃을 읽지 않는다 */
+    tipW = tipEl.offsetWidth; tipH = tipEl.offsetHeight;
+    placeTip();
+    tipEl.classList.add("is-on");
+    tipEl.setAttribute("aria-hidden", "false");
+  }
+
+  function hideTip() {
+    if (!tipBuilding) return;
+    tipBuilding = null;
+    tipEl.classList.remove("is-on");
+    tipEl.setAttribute("aria-hidden", "true");
+  }
+
+  /* 건물 바로 위(자리가 없으면 아래)에 앉히고, 화면 밖으로는 내보내지 않는다 */
+  function placeTip() {
+    if (!tipBuilding) return;
+    if (!tipBuilding.isConnected) { hideTip(); return; }
+    const r = tipBuilding.getBoundingClientRect();
+    const vw = window.innerWidth, vh = window.innerHeight, SAFE = 12;
+    let left = r.left + r.width / 2 - tipW / 2;
+    left = Math.max(SAFE, Math.min(left, vw - tipW - SAFE));
+    let top = r.top - tipH - 14;
+    let below = false;
+    if (top < BUBBLE_SAFE_TOP) { below = true; top = r.bottom + 18; }
+    if (below && top + tipH > vh - SAFE) top = Math.max(BUBBLE_SAFE_TOP, vh - SAFE - tipH);
+    tipEl.style.left = Math.round(left) + "px";
+    tipEl.style.top = Math.round(top) + "px";
+    tipEl.classList.toggle("tip--below", below);
+    /* 꼬리는 건물 중심을 가리킨다 */
+    tipEl.style.setProperty("--ax", Math.round(Math.max(20, Math.min(tipW - 20, r.left + r.width / 2 - left))) + "px");
+  }
+
   function renderAll() {
     renderWorld();
     renderStats();
