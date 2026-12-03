@@ -785,6 +785,7 @@
     bldsEl.onclick = (e) => {
       /* 드래그로 지도를 옮긴 직후의 손 떼임은 클릭으로 보지 않는다 */
       if (dragMoved > 6) return;
+      hideTip();   /* 터치로 눌러 새 탭이 열릴 때 말풍선이 남지 않게 */
       const add = e.target.closest("[data-add]");
       if (add) { stopTour(); openForm("add", null, add.dataset.add); return; }
       const b = e.target.closest(".bld[data-id]");
