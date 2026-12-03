@@ -188,6 +188,8 @@ html[data-theme="sunset"] .stage__vignette{
   max-width:320px;overflow:hidden;text-overflow:ellipsis;
 }
 .bld__role{font-size:14.5px;font-weight:600;color:#8A7458;letter-spacing:-.01em}
+/* 영문 부기 — 이름 뒤 괄호 부분만 한 단계 작게 (`코랩스페이스 (Co-Lab Space)`) */
+.bld__name .en{font-size:.6em;font-weight:700;color:#8A7458;letter-spacing:.01em}
 .bld__fav{
   position:absolute;left:-12px;top:-12px;width:36px;height:36px;border-radius:50%;
   display:grid;place-items:center;font-size:20px;

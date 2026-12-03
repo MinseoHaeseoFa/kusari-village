@@ -128,6 +128,13 @@
     }
     return districtOf(site.district).name + " · 독립 사이트";
   }
+  /* 명패의 이름 — 괄호 부기(예: `코랩스페이스 (Co-Lab Space)`)는 작은 글씨로
+     앞말에 붙여, 좁은 화면에서도 이름이 잘리지 않게 합니다. */
+  function plateName(site) {
+    const m = String(site.name).match(/^(.*?)\s*(\([^()]*\))$/);
+    if (!m) return esc(site.name);
+    return esc(m[1]) + ' <span class="en">' + esc(m[2]) + "</span>";
+  }
   function widthOf(site) {
     if (site.w) return site.w;
     return site.tier === 2 ? 168 : 250;
@@ -708,7 +715,7 @@
         ${isFav(site.id) ? '<span class="bld__fav" aria-hidden="true">★</span>' : ""}
         ${hub ? '<span class="bubble" data-hub-bubble></span>' : '<span class="bubble"></span>'}
         <span class="bld__plate">
-          <span class="bld__name">${esc(site.name)}</span>
+          <span class="bld__name">${plateName(site)}</span>
           <span class="bld__role">${esc(role)}</span>
         </span>
       </button>`;
